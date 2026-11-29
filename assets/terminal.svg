@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 250" role="img" aria-label="Developer terminal illustration">
+<rect x="4" y="4" width="342" height="242" rx="15" fill="#0F172A" stroke="#334155"/>
+<path d="M4 42H346" stroke="#334155"/><circle cx="22" cy="23" r="5" fill="#F87171"/><circle cx="38" cy="23" r="5" fill="#FBBF24"/><circle cx="54" cy="23" r="5" fill="#38BDF8"/>
+<text x="175" y="28" text-anchor="middle" font-family="monospace" font-size="13" fill="#94A3B8">developer.py</text>
+<g font-family="monospace" font-size="15"><text x="20" y="77" fill="#64748B"># Current mission</text><text x="20" y="108" fill="#C4B5FD">while <tspan fill="#7DD3FC">learning</tspan>:</text><text x="42" y="135" fill="#E2E8F0">build()</text><text x="42" y="162" fill="#E2E8F0">improve()</text><text x="42" y="189" fill="#E2E8F0">repeat()</text><text x="20" y="222" fill="#7DD3FC">&gt; progress, not perfection</text></g>
+</svg>

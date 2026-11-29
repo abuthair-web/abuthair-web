@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" role="img" aria-label="Thanks for visiting">
+<defs><linearGradient id="f"><stop stop-color="#0F172A"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
+<path d="M0 28C200 60 400 0 600 23S1000 50 1200 12V80H0Z" fill="url(#f)"/><text x="600" y="61" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="16" letter-spacing="3">THANKS FOR VISITING / ABUTHAIR-WEB</text>
+</svg>
