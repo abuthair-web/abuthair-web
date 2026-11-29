@@ -34,13 +34,58 @@ jobs:
             assets/snake-dark.svg?palette=github-dark&color_snake=cyan&color_dots=#161b22,#172554,#1e40af,#2563eb,#38bdf8
 
       - name: Generate statistics
-        continue-on-error: true
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: stats
-          options: username=abuthair-web&show_icons=true&hide_rank=true&hide_border=true&bg_color=0F172A&title_color=38BDF8&icon_color=38BDF8&text_color=E2E8F0
-          path: assets/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+
+          def get(url):
+              headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-graphics"}
+              token = os.environ.get("GH_TOKEN")
+              if token:
+                  headers["Authorization"] = "Bearer " + token
+              try:
+                  with urlopen(Request(url, headers=headers), timeout=30) as response:
+                      return json.load(response)
+              except HTTPError as error:
+                  if error.code not in (401, 403, 404) or not token:
+                      raise
+                  headers.pop("Authorization", None)
+                  with urlopen(Request(url, headers=headers), timeout=30) as response:
+                      return json.load(response)
+
+          base = "https://api.github.com/users/abuthair-web"
+          profile = get(base)
+          repos = []
+          page = 1
+          while True:
+              batch = get(f"{base}/repos?type=owner&per_page=100&page={page}")
+              repos.extend(r for r in batch if not r.get("private", True))
+              if len(batch) < 100:
+                  break
+              page += 1
+          metrics = [("Public repositories", len(repos)),
+                     ("Stars earned", sum(r["stargazers_count"] for r in repos)),
+                     ("Forks received", sum(r["forks_count"] for r in repos)),
+                     ("Followers", profile["followers"])]
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="460" height="210" viewBox="0 0 460 210">',
+                 '<rect width="460" height="210" rx="12" fill="#0F172A"/>',
+                 '<text x="24" y="36" fill="#38BDF8" font-size="23" font-weight="600" font-family="Arial,sans-serif">GitHub Overview</text>',
+                 '<path d="M24 48H436" stroke="#334155"/>']
+          for i, (label, value) in enumerate(metrics):
+              x = 24 + (i % 2) * 215
+              y = 66 + (i // 2) * 65
+              svg.extend([f'<rect x="{x}" y="{y}" width="197" height="54" rx="7" fill="#17253B"/>',
+                          f'<text x="{x+12}" y="{y+20}" fill="#CBD5E1" font-size="12" font-family="Arial,sans-serif">{label}</text>',
+                          f'<text x="{x+12}" y="{y+44}" fill="#F8FAFC" font-size="22" font-weight="bold" font-family="Arial,sans-serif">{value:,}</text>'])
+          svg.append('<text x="24" y="202" fill="#94A3B8" font-size="10" font-family="Arial,sans-serif">Public GitHub REST API data</text>')
+          svg.append('</svg>')
+          Path('assets/stats.svg').write_text(''.join(svg), encoding='utf-8')
+          PYTHON
 
       - name: Generate language statistics
         continue-on-error: true
